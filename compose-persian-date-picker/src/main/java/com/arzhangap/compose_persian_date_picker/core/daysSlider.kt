@@ -182,7 +182,7 @@ fun DaysGrid(
                                         PersianDate(
                                             date.year,
                                             date.month,
-                                            day.toInt()
+                                            day
                                         )
                                     )
                                 }
