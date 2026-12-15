@@ -1,75 +1,118 @@
-Languages
-
-[![fa](https://img.shields.io/badge/lang-farsi-green.svg)](https://github.com/arzhangap/compose-persian-date-picker/blob/master/README.fa.md)  
 # Compose Persian Date Picker
 
-`Compose Persian Date Picker` is an android library that allows developers to easily add a Jalali Date Picker to their apps.
+[![Farsi](https://img.shields.io/badge/lang-farsi-green.svg)](https://github.com/arzhangap/compose-persian-date-picker/blob/master/README.fa.md)
 
-<img src="https://github.com/user-attachments/assets/e7fcb14b-a40b-46b5-98cb-69921f16967e" alt="Alt Text" width="350" />
+**Compose Persian Date Picker** is an Android library that makes it easy to integrate a Jalali (Persian) Date Picker into Jetpack Compose applications.
 
-## List of Content
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e7fcb14b-a40b-46b5-98cb-69921f16967e" alt="Compose Persian Date Picker preview" width="350" />
+</p>
+
+## Table of Contents
+
 1. [Features](#features)
 2. [Installation](#installation)
 3. [Usage](#usage)
 4. [Customization](#customization)
-5. [Contribution](#contribution)
+5. [Contributing](#contributing)
 6. [Support](#support)
 7. [License](#license)
 
 ---
+
 ## Features
+
 - Easy integration with Jetpack Compose.
-- scrollable
+- Scrollable date selection.
 - Lightweight and efficient.
-- Material Design 3
+- Material Design 3 support.
+- Customizable colors, typography, and appearance.
 
 ## Installation
 
-Here's a quick example of how to use the library:
+### 1. Add the JitPack repository
 
-1. Add the JitPack repository to your project-level build.gradle or settings.gradle file:
+Add JitPack to your project-level `settings.gradle.kts` file:
 
-settings.gradle.kts:
-```kts
+```kotlin
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+
     repositories {
-        // add the following:
-        maven { url =  uri("https://jitpack.io") }
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
     }
 }
 ```
 
-2. Add the library dependency to your app-level build.gradle file:
+### 2. Add the dependency
 
-```kts
-    dependencies {
-            implementation("com.github.arzhangap:compose-persian-date-picker:1.0.0")
-    } 
+Add the following dependency to your app-level `build.gradle.kts` file:
+
+```kotlin
+dependencies {
+    implementation("com.github.arzhangap:compose-persian-date-picker:1.0.0")
+}
 ```
 
 ## Usage
-   // remember state
-   val datePickerState = rememberPersianDatePickerState()
 
-   // Consume the state to the composable
-   PersianDatePicker(persianDatePickerState = datePickerState)
+### 1. Create a Date Picker State
 
-  // Open/Close Dialog using toggleDialog()
-  Button(onClick = { datePickerState.toggleDialog()}) {
-        Text(text = "Open")
-  }
-  
-    // you can get chosenDate and formatted string of date using chosenDate and string() function
-    // chosenDate is nullable, you can set default string for null chosenDate as a parameter to string("message") function.
-   Text(text = calenderState.chosenDate.string())
+Use `rememberPersianDatePickerState()` to create and remember the date picker state.
 
+```kotlin
+val datePickerState = rememberPersianDatePickerState()
+```
+
+### 2. Display the Date Picker
+
+Pass the state to the `PersianDatePicker` composable:
+
+```kotlin
+PersianDatePicker(
+    persianDatePickerState = datePickerState
+)
+```
+
+### 3. Open and Close the Dialog
+
+Use `toggleDialog()` to control the visibility of the date picker dialog.
+
+```kotlin
+Button(
+    onClick = { datePickerState.toggleDialog() }
+) {
+    Text(text = "Open")
+}
+```
+
+### 4. Retrieve the Selected Date
+
+Access the selected date through `chosenDate`. You can use the `string()` extension function to get its formatted string representation.
+
+```kotlin
+Text(
+    text = datePickerState.chosenDate.string()
+)
+```
+
+`chosenDate` is nullable. You can provide a fallback string for cases where no date has been selected:
+
+```kotlin
+Text(
+    text = datePickerState.chosenDate.string("No date selected")
+)
+```
 
 ## Customization
-Customize DatePicker using its parameters.
-``` kotlin
-    PersianDatePicker(
-    ...
+
+Customize the appearance of the date picker using its available parameters.
+
+```kotlin
+PersianDatePicker(
+    // Other parameters...
     dialogColor = MaterialTheme.colorScheme.surfaceContainer,
     headerBackgroundColor = Color.Unspecified,
     textColor = MaterialTheme.colorScheme.onSurface,
@@ -80,30 +123,35 @@ Customize DatePicker using its parameters.
     dayOfWeekLabelColor = MaterialTheme.colorScheme.primary,
     fontFamily = FontFamily.Default,
     actionBtnFontSize = 16.sp
-    )
+)
 ```
 
-## Contributation
-Contributions are welcome! To get started:
+You can use `Color.Unspecified` to retain the default color behavior where supported.
+
+## Contributing
+
+Contributions are welcome!
+
+To contribute:
 
 1. Fork the repository.
 2. Create a new branch for your feature or bug fix.
-3. Submit a pull request with a clear description of your changes.
-
-Please ensure your code follows our code style.
-
----
+3. Make your changes and ensure they follow the project's coding conventions.
+4. Submit a pull request with a clear description of your changes.
 
 ## Support
-if you are using my project and like it, you can donate me a coffee or give me a star ⭐.
 
-<a href="https://www.coffeebede.com/arzhangap">
-    <img class="img-fluid" src="https://coffeebede.ir/DashboardTemplateV2/app-assets/images/banner/default-yellow.svg" width="300" />
-</a>
+If you find this library useful, consider supporting its development by buying me a coffee or leaving a ⭐ on the repository.
+
+<p align="center">
+  <a href="https://www.coffeebede.com/arzhangap">
+    <img src="https://coffeebede.ir/DashboardTemplateV2/app-assets/images/banner/default-yellow.svg" alt="Buy me a coffee" width="300" />
+  </a>
+</p>
 
 ## License
 
-```
+```text
 Copyright 2024 arzhangap (Arzhang Alvandi Pour)
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -118,4 +166,3 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
-
